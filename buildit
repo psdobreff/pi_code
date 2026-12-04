@@ -1,4 +1,7 @@
+# Pass both estimators the same seed so their results can be compared.
+# The seed is the second argument, so the sample count must be given too.
 cmake -S . \
-      -B build 
+      -B build \
+      -DPI_ARGS="100000000;42"
 cmake --build build \
       --target run
