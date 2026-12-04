@@ -16,8 +16,8 @@
 // matches the Fortran version, so both give the same output for the
 // same seed.
 //
-// Build:  g++ -std=c++17 -O2 -fopenmp -o monte_carlo_pi_cpp monte_carlo_pi.cpp
-// Run:    OMP_NUM_THREADS=8 ./monte_carlo_pi_cpp [total_samples [seed]]
+// Build:  cmake -S . -B build && cmake --build build
+// Run:    OMP_NUM_THREADS=8 ./build/monte_carlo_pi_cpp [total_samples [seed]]
 //
 // If no seed is given, one is chosen at random and printed so the run
 // can be repeated.

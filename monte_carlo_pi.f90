@@ -15,10 +15,10 @@
 !> how many threads run or how the chunks are scheduled.
 !>
 !> The generator relies on 64-bit integer arithmetic wrapping modulo
-!> 2**64, so build with -fwrapv.
+!> 2**64, so build with -fwrapv (CMakeLists.txt adds it).
 !>
-!> Build:  gfortran -std=f2008 -O2 -fopenmp -fwrapv -o monte_carlo_pi_f monte_carlo_pi.f90
-!> Run:    OMP_NUM_THREADS=8 ./monte_carlo_pi_f [total_samples [seed]]
+!> Build:  cmake -S . -B build && cmake --build build
+!> Run:    OMP_NUM_THREADS=8 ./build/monte_carlo_pi_f [total_samples [seed]]
 !>
 !> If no seed is given, one is chosen at random and printed so the run
 !> can be repeated.
