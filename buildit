@@ -1,3 +1,11 @@
+# On NERSC systems (e.g. Perlmutter) use the Cray compiler wrappers, which
+# point at the modern GCC from the loaded PrgEnv; otherwise CMake finds the
+# system GCC 7.5. Explicit CXX/FC settings still take precedence.
+if [ -n "$NERSC_HOST" ]; then
+    export CXX="${CXX:-CC}"
+    export FC="${FC:-ftn}"
+fi
+
 # Pass both estimators the same seed so their results can be compared.
 # The seed is the second argument, so the sample count must be given too.
 cmake -S . \
