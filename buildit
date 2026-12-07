@@ -1,15 +1,30 @@
-# On NERSC systems (e.g. Perlmutter) use the Cray compiler wrappers, which
-# point at the modern GCC from the loaded PrgEnv; otherwise CMake finds the
-# system GCC 7.5. Explicit CXX/FC settings still take precedence.
-if [ -n "$NERSC_HOST" ]; then
-    export CXX="${CXX:-CC}"
-    export FC="${FC:-ftn}"
+#!/bin/bash
+# Configure, build and run both estimators.
+set -euo pipefail
+
+cmake_args=()
+
+# On NERSC Perlmutter, load the Cray GNU programming environment and use its
+# compiler wrappers (CC / ftn). An explicit CXX / FC still takes precedence.
+if [[ "${NERSC_HOST:-}" == "perlmutter" ]]; then
+  # `module` is a shell function that non-interactive shells may not have.
+  if ! type module >/dev/null 2>&1; then
+    source /usr/share/lmod/lmod/init/bash
+  fi
+  # The compile flags (-std=f2018, -fdefault-real-8, ...) are GNU-specific.
+  module load PrgEnv-gnu
+  module load cmake
+
+  cmake_args+=(-DCMAKE_CXX_COMPILER="${CXX:-CC}"
+               -DCMAKE_Fortran_COMPILER="${FC:-ftn}")
 fi
 
 # Pass both estimators the same seed so their results can be compared.
 # The seed is the second argument, so the sample count must be given too.
+cmake_args+=(-DPI_ARGS="100000000;42")
+
 cmake -S . \
       -B build \
-      -DPI_ARGS="100000000;42"
+      "${cmake_args[@]}"
 cmake --build build \
       --target run
