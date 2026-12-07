@@ -1,5 +1,6 @@
 #!/bin/bash
 # Configure, build and run both estimators.
+# Off NERSC, CMake defaults to Homebrew GCC 16 (see cmake/brew-gcc16.cmake).
 set -euo pipefail
 
 cmake_args=()
