@@ -26,6 +26,6 @@ cmake_args+=(-DPI_ARGS="100000000;42")
 
 cmake -S . \
       -B build \
-      "${cmake_args[@]}"
+      ${cmake_args[@]+"${cmake_args[@]}"}
 cmake --build build \
       --target run
